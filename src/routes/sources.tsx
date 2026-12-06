@@ -1,3 +1,4 @@
+import { useLang } from "@/lib/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/PageHeader";
 import { SourceList } from "@/components/SourceList";
@@ -12,10 +13,13 @@ export const Route = createFileRoute("/sources")({
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
-  component: () => (
+  component: function LocalizedPage() {
+    const { t, L, lang } = useLang();
+    return (
     <>
-      <PageHeader eyebrow="Research" title="Sources & methodology" crumbs={[{ label: "Sources" }]} intro="We prioritise UNESCO, academic, archival and official sources, label every claim by evidence type, and link to originals rather than reproducing copyrighted text." />
+      <PageHeader eyebrow={t("sources.eyebrow")} title={t("sources.title")} crumbs={[{ label: t("nav.sources") }]} intro={t("sources.intro")} />
       <div className="mx-auto max-w-4xl px-5 py-6"><SourceList ids={Object.keys(sources)} /></div>
     </>
-  ),
+  );
+  },
 });

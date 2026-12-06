@@ -36,7 +36,7 @@ const slides = [
 ] as const;
 
 function Home() {
-  const { t } = useLang();
+  const { t, L, lang } = useLang();
   const [i, setI] = useState(0);
   useEffect(() => {
     const id = setInterval(() => setI((x) => (x + 1) % slides.length), 6000);
@@ -75,7 +75,7 @@ function Home() {
           <p className="eyebrow">{t("home.timeEyebrow")}</p>
           <h2 className="mt-3 mb-8 text-4xl md:text-5xl">{t("home.timeTitle")}</h2>
           <Timeline limit={6} />
-          <Link to="/history" className="text-primary underline underline-offset-4">{t("home.fullTimeline")} →</Link>
+          <Link to="/history" className="text-primary underline underline-offset-4">{t("home.fullTimeline")} <span className="dir-arrow inline-block">→</span></Link>
         </div>
       </section>
 
@@ -84,9 +84,9 @@ function Home() {
         <div className="mt-8 grid gap-8 md:grid-cols-2">
           {articles.map((a) => (
             <Link key={a.slug} to="/articles/$slug" params={{ slug: a.slug }} className="group">
-              <div className="overflow-hidden"><img src={a.image} alt={a.title} loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
-              <p className="eyebrow mt-4">{a.kicker}</p>
-              <h3 className="mt-2 text-3xl">{a.title}</h3>
+              <div className="overflow-hidden"><img src={a.image} alt={L(a.title)} loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" /></div>
+              <p className="eyebrow mt-4">{L(a.kicker)}</p>
+              <h3 className="mt-2 text-3xl">{L(a.title)}</h3>
             </Link>
           ))}
         </div>
@@ -94,9 +94,9 @@ function Home() {
 
       <section className="border-y border-border bg-card">
         <div className="mx-auto max-w-7xl px-5 py-16">
-          <div className="flex flex-wrap items-end justify-between gap-5"><div><p className="eyebrow">{t("home.livingEyebrow")}</p><h2 className="mt-3 text-4xl md:text-5xl">{t("home.livingTitle")}</h2></div><Button asChild variant="link" className="px-0"><Link to="/collections">{t("home.allCollections")}<ArrowRight /></Link></Button></div>
+          <div className="flex flex-wrap items-end justify-between gap-5"><div><p className="eyebrow">{t("home.livingEyebrow")}</p><h2 className="mt-3 text-4xl md:text-5xl">{t("home.livingTitle")}</h2></div><Button asChild variant="link" className="px-0"><Link to="/collections">{t("home.allCollections")}<ArrowRight className="dir-arrow" /></Link></Button></div>
           <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {collectionPages.filter((page) => ["food", "arts-crafts", "music-dance", "clothing"].includes(page.slug)).map((page) => <Link key={page.slug} to="/collections/$slug" params={{ slug: page.slug }} className="group"><img src={page.image} alt={page.imageAlt} width={1536} height={1024} loading="lazy" className="aspect-[4/3] w-full object-cover" /><h3 className="mt-4 text-2xl group-hover:text-primary">{getCollection(page.slug)?.name}</h3><p className="mt-2 text-sm text-muted-foreground">{page.subtitle}</p></Link>)}
+            {collectionPages.filter((page) => ["food", "arts-crafts", "music-dance", "clothing"].includes(page.slug)).map((page) => <Link key={page.slug} to="/collections/$slug" params={{ slug: page.slug }} className="group"><img src={page.image} alt={L(page.imageAlt)} width={1536} height={1024} loading="lazy" className="aspect-[4/3] w-full object-cover" /><h3 className="mt-4 text-2xl group-hover:text-primary">{L(getCollection(page.slug)?.name ?? "")}</h3><p className="mt-2 text-sm text-muted-foreground">{L(page.subtitle)}</p></Link>)}
           </div>
           <p className="mt-6 text-xs text-muted-foreground">{t("common.aiImagesNote")}</p>
         </div>
@@ -107,8 +107,8 @@ function Home() {
         <div className="mt-6 grid grid-cols-2 gap-px border border-border bg-border md:grid-cols-4">
           {provinces.map((p) => (
             <Link key={p.slug} to="/provinces/$slug" params={{ slug: p.slug }} className="bg-background p-5 hover:bg-card">
-              <p className="font-display text-xl">{p.name}</p>
-              <p className="font-arabic text-muted-foreground">{p.nameAr}</p>
+              <p className="font-display text-xl">{L(p.name)}</p>
+              {lang === "en" && <p className="font-arabic text-muted-foreground" lang="ar" dir="rtl">{p.nameAr}</p>}
             </Link>
           ))}
         </div>

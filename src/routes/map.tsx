@@ -1,3 +1,4 @@
+import { useLang } from "@/lib/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/PageHeader";
 import { SaudiMap } from "@/components/SaudiMap";
@@ -11,10 +12,13 @@ export const Route = createFileRoute("/map")({
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
-  component: () => (
+  component: function LocalizedPage() {
+    const { t, L, lang } = useLang();
+    return (
     <>
-      <PageHeader eyebrow="Atlas" title="Interactive map" crumbs={[{ label: "Map" }]} intro="Toggle layers to see provinces, cities, archaeology, heritage sites and historic routes." />
+      <PageHeader eyebrow={t("map.eyebrow")} title={t("map.title")} crumbs={[{ label: t("nav.map") }]} intro={t("map.intro")} />
       <div className="mx-auto max-w-7xl px-5 py-12"><SaudiMap /></div>
     </>
-  ),
+  );
+  },
 });

@@ -77,8 +77,8 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
-  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { font-family: var(--font-arabic); letter-spacing: 0; }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: 0; }
+  [dir="rtl"] .font-display, [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4 { font-family: var(--font-arabic); letter-spacing: 0; }
   [dir="rtl"] .eyebrow { letter-spacing: 0; text-transform: none; }
   ::selection { background: var(--sand); color: var(--ink); }
 }
@@ -117,4 +117,11 @@
 /* Hide Lovable watermark badge */
 #lovable-badge {
   display: none !important;
+}
+
+[dir="rtl"] .dir-arrow { transform: scaleX(-1); }
+[dir="rtl"] .sha-map .leaflet-tooltip { direction: rtl; text-align: start; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-up, .ken-burns { animation: none; }
 }

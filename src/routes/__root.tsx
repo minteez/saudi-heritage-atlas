@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -12,17 +13,18 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { LangProvider } from "@/lib/i18n";
+import { LangProvider, useLang } from "@/lib/i18n";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
 function NotFoundComponent() {
+  const { t } = useLang();
   return (
     <div className="flex min-h-[60vh] items-center justify-center px-4 text-center">
       <div>
         <h1 className="text-7xl">404</h1>
-        <p className="mt-4 text-muted-foreground">This page is not in the atlas yet.</p>
-        <Link to="/" className="mt-6 inline-block text-primary underline">Return to the atlas</Link>
+        <p className="mt-4 text-muted-foreground">{t("notFound.body")}</p>
+        <Link to="/" className="mt-6 inline-block text-primary underline">{t("notFound.return")}</Link>
       </div>
     </div>
   );
@@ -30,14 +32,15 @@ function NotFoundComponent() {
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
+  const { t } = useLang();
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
   return (
     <div className="flex min-h-[60vh] items-center justify-center px-4 text-center">
       <div>
-        <h1 className="text-xl">This page didn't load</h1>
-        <button onClick={() => { router.invalidate(); reset(); }} className="mt-6 bg-primary px-4 py-2 text-primary-foreground">Try again</button>
+        <h1 className="text-xl">{t("error.title")}</h1>
+        <Button onClick={() => { router.invalidate(); reset(); }} className="mt-6 bg-primary px-4 py-2 text-primary-foreground">{t("error.retry")}</Button>
       </div>
     </div>
   );

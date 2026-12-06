@@ -1,3 +1,6 @@
+import { pick, type Lang } from "@/lib/localized";
+import { ar } from "@/locales/ar";
+import { en } from "@/locales/en";
 import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -19,7 +22,7 @@ const cssVar = (v: string = "var(--primary)") => {
 interface Props {
   active: Record<string, boolean>;
   sel: string | null;
-  lang: string;
+  lang: Lang;
   onSelect: (id: string) => void;
   onProvince: (slug: string) => void;
 }
@@ -40,12 +43,13 @@ export default function LeafletCanvas({ active, sel, lang, onSelect, onProvince 
       maxZoom: 12,
       maxBounds: [[10, 28], [36, 62]],
       scrollWheelZoom: false,
+      zoomControl: false,
     });
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
       attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors",
       maxZoom: 16,
     }).addTo(m);
-    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, pane: "shadowPane" }).addTo(m);
+
     m.on("focus", () => m.scrollWheelZoom.enable());
     m.on("blur", () => m.scrollWheelZoom.disable());
     group.current = L.layerGroup().addTo(m);
@@ -56,12 +60,17 @@ export default function LeafletCanvas({ active, sel, lang, onSelect, onProvince 
   useEffect(() => {
     const g = group.current;
     if (!g) return;
+    const m = map.current;
+    if (m) {
+      m.zoomControl?.remove();
+      m.zoomControl = L.control.zoom({ zoomInTitle: lang === "ar" ? ar["map.zoomIn"] : en["map.zoomIn"], zoomOutTitle: lang === "ar" ? ar["map.zoomOut"] : en["map.zoomOut"] }).addTo(m);
+    }
     g.clearLayers();
     if (active["routes"]) {
       routes.forEach((r) => {
         L.polyline(r.points.map(([lon, lat]) => [lat, lon] as [number, number]), {
           color: cssVar("var(--primary)"), weight: 2.5, dashArray: "6 8", opacity: 0.8,
-        }).bindTooltip(r.name, { sticky: true }).addTo(g);
+        }).bindTooltip(pick(r.name, lang), { sticky: true }).addTo(g);
       });
     }
     if (active["provinces"]) {
@@ -69,7 +78,7 @@ export default function LeafletCanvas({ active, sel, lang, onSelect, onProvince 
         L.marker([p.lat, p.lon], {
           icon: L.divIcon({ className: "", html: `<span class="sha-diamond"></span>`, iconSize: [12, 12] }),
         })
-          .bindTooltip(lang === "ar" ? p.nameAr : p.name, { direction: "top" })
+          .bindTooltip(pick(p.name, lang), { direction: "top" })
           .on("click", () => cb.current.onProvince(p.slug))
           .addTo(g);
       });
@@ -83,7 +92,7 @@ export default function LeafletCanvas({ active, sel, lang, onSelect, onProvince 
         fillColor: cssVar(colors[p.layer]),
         fillOpacity: 0.95,
       })
-        .bindTooltip(lang === "ar" ? p.nameAr : p.name, { direction: "top", offset: [0, -6] })
+        .bindTooltip(pick(p.name, lang), { direction: "top", offset: [0, -6] })
         .on("click", () => cb.current.onSelect(p.id))
         .addTo(g);
     });
@@ -94,5 +103,5 @@ export default function LeafletCanvas({ active, sel, lang, onSelect, onProvince 
     if (p && map.current) map.current.panTo([p.lat, p.lon], { animate: true });
   }, [sel]);
 
-  return <div ref={el} className="sha-map h-[520px] w-full lg:h-[640px]" aria-label="Interactive map of Saudi Arabia" />;
+  return <div ref={el} className="sha-map h-[520px] w-full lg:h-[640px]" aria-label={lang === "ar" ? ar["map.aria"] : en["map.aria"]} />;
 }

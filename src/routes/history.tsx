@@ -1,3 +1,4 @@
+import { useLang } from "@/lib/i18n";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/PageHeader";
 import { Timeline } from "@/components/Timeline";
@@ -11,10 +12,13 @@ export const Route = createFileRoute("/history")({
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
-  component: () => (
+  component: function LocalizedPage() {
+    const { t, L, lang } = useLang();
+    return (
     <>
-      <PageHeader eyebrow="History" title="Saudi Arabia through time" crumbs={[{ label: "History" }]} intro="Each entry is labelled by evidence type — archaeological, historical record, religious tradition or government information — and linked to its source." />
+      <PageHeader eyebrow={t("history.eyebrow")} title={t("history.title")} crumbs={[{ label: t("nav.history") }]} intro={t("history.intro")} />
       <div className="mx-auto max-w-5xl px-5 py-16"><Timeline /></div>
     </>
-  ),
+  );
+  },
 });

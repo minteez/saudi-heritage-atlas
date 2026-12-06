@@ -7,6 +7,9 @@
  * silently showing English to an Arabic reader.
  */
 
+import arabicContent from "@/locales/content-ar.json";
+
+const contentArabic: Record<string, string> = arabicContent;
 export type Lang = "en" | "ar";
 
 /** A value available in both languages. `A` differs from `T` only where the
@@ -19,7 +22,10 @@ export const isLoc = (value: unknown): value is Loc =>
 /** Resolve a bilingual value for a language. Falls back to English when the
  *  Arabic side is missing, and warns in development so the gap is visible. */
 export function pick<T = string, A = T>(value: Loc<T, A> | T, lang: Lang): T | A {
-  if (!isLoc(value)) return value as T | A;
+  if (!isLoc(value)) {
+    if (lang === "ar" && typeof value === "string") return (contentArabic[value] ?? value) as T | A;
+    return value as T | A;
+  }
   const record = value as Loc<T, A>;
   const chosen = record[lang];
   if (chosen === undefined || chosen === null || (typeof chosen === "string" && chosen.trim() === "")) {
@@ -36,7 +42,7 @@ export const hasArabic = (text: string) => /[\u0600-\u06FF]/.test(text);
 /** Flatten an array of bilingual values into one searchable string per language. */
 export const indexBoth = (values: (Loc | string | undefined)[]) =>
   values
-    .map((v) => (typeof v === "string" ? v : v ? `${v.en} ${v.ar}` : ""))
+    .map((v) => (typeof v === "string" ? `${v} ${pick(v, "ar")}` : v ? `${v.en} ${v.ar}` : ""))
     .join(" ")
     .toLowerCase();
 
