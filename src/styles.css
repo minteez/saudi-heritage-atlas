@@ -79,6 +79,7 @@
   }
   h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
   [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { font-family: var(--font-arabic); letter-spacing: 0; }
+  [dir="rtl"] .eyebrow { letter-spacing: 0; text-transform: none; }
   ::selection { background: var(--sand); color: var(--ink); }
 }
 

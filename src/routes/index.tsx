@@ -29,11 +29,11 @@ export const Route = createFileRoute("/")({
 });
 
 const slides = [
-  { src: diriyah, label: "Diriyah · Najd" },
-  { src: hegra, label: "Hegra · AlUla" },
-  { src: jeddah, label: "Historic Jeddah · Hijaz" },
-  { src: asir, label: "Highland villages · Asir" },
-];
+  { src: diriyah, key: "home.slide.diriyah" },
+  { src: hegra, key: "home.slide.hegra" },
+  { src: jeddah, key: "home.slide.jeddah" },
+  { src: asir, key: "home.slide.asir" },
+] as const;
 
 function Home() {
   const { t } = useLang();
@@ -47,40 +47,40 @@ function Home() {
     <>
       <section className="relative h-[88vh] min-h-[560px] overflow-hidden bg-ink text-ink-foreground">
         {slides.map((s, k) => (
-          <img key={s.label} src={s.src} alt={s.label} width={1920} height={1088}
+          <img key={s.key} src={s.src} alt={t(s.key)} width={1920} height={1088}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1500ms] ${k === i ? "opacity-60 ken-burns" : "opacity-0"}`} />
         ))}
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
         <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-16">
-          <p className="eyebrow fade-up">{slides[i]?.label}</p>
-          <h1 className="mt-4 max-w-5xl text-6xl leading-[0.95] md:text-8xl fade-up">{t("title")}</h1>
-          <p className="mt-6 max-w-2xl text-lg opacity-80 fade-up">{t("subtitle")}</p>
+          <p className="eyebrow fade-up">{slides[i] ? t(slides[i].key) : ""}</p>
+          <h1 className="mt-4 max-w-5xl text-6xl leading-[0.95] md:text-8xl fade-up">{t("brand.title")}</h1>
+          <p className="mt-6 max-w-2xl text-lg opacity-80 fade-up">{t("home.subtitle")}</p>
           <div className="mt-8 flex flex-wrap gap-3 text-sm">
-            <Link to="/history" className="bg-primary px-5 py-3 text-primary-foreground">{t("exploreHistory")}</Link>
-            <Link to="/map" className="border border-ink-foreground/40 px-5 py-3">{t("exploreMap")}</Link>
-            <Link to="/provinces" className="border border-ink-foreground/40 px-5 py-3">{t("exploreProvinces")}</Link>
-            <Link to="/collections" className="border border-ink-foreground/40 px-5 py-3">{t("exploreHeritage")}</Link>
+            <Link to="/history" className="bg-primary px-5 py-3 text-primary-foreground">{t("home.exploreHistory")}</Link>
+            <Link to="/map" className="border border-ink-foreground/40 px-5 py-3">{t("home.exploreMap")}</Link>
+            <Link to="/provinces" className="border border-ink-foreground/40 px-5 py-3">{t("home.exploreProvinces")}</Link>
+            <Link to="/collections" className="border border-ink-foreground/40 px-5 py-3">{t("home.exploreHeritage")}</Link>
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-20">
-        <p className="eyebrow">Interactive atlas</p>
-        <h2 className="mt-3 mb-8 text-4xl md:text-5xl">One land, many regions</h2>
+        <p className="eyebrow">{t("home.atlasEyebrow")}</p>
+        <h2 className="mt-3 mb-8 text-4xl md:text-5xl">{t("home.atlasTitle")}</h2>
         <SaudiMap />
       </section>
 
       <section className="border-y border-border bg-card pattern-bg">
         <div className="mx-auto max-w-7xl px-5 py-20">
-          <p className="eyebrow">Saudi Arabia through time</p>
-          <h2 className="mt-3 mb-8 text-4xl md:text-5xl">From the Palaeolithic to today</h2>
+          <p className="eyebrow">{t("home.timeEyebrow")}</p>
+          <h2 className="mt-3 mb-8 text-4xl md:text-5xl">{t("home.timeTitle")}</h2>
           <Timeline limit={6} />
-          <Link to="/history" className="text-primary underline underline-offset-4">Full timeline →</Link>
+          <Link to="/history" className="text-primary underline underline-offset-4">{t("home.fullTimeline")} →</Link>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-20">
-        <p className="eyebrow">Featured heritage</p>
+        <p className="eyebrow">{t("home.featuredEyebrow")}</p>
         <div className="mt-8 grid gap-8 md:grid-cols-2">
           {articles.map((a) => (
             <Link key={a.slug} to="/articles/$slug" params={{ slug: a.slug }} className="group">
@@ -94,16 +94,16 @@ function Home() {
 
       <section className="border-y border-border bg-card">
         <div className="mx-auto max-w-7xl px-5 py-16">
-          <div className="flex flex-wrap items-end justify-between gap-5"><div><p className="eyebrow">Living heritage</p><h2 className="mt-3 text-4xl md:text-5xl">Objects, rituals, regional voices</h2></div><Button asChild variant="link" className="px-0"><Link to="/collections">All collections<ArrowRight /></Link></Button></div>
+          <div className="flex flex-wrap items-end justify-between gap-5"><div><p className="eyebrow">{t("home.livingEyebrow")}</p><h2 className="mt-3 text-4xl md:text-5xl">{t("home.livingTitle")}</h2></div><Button asChild variant="link" className="px-0"><Link to="/collections">{t("home.allCollections")}<ArrowRight /></Link></Button></div>
           <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {collectionPages.filter((page) => ["food", "arts-crafts", "music-dance", "clothing"].includes(page.slug)).map((page) => <Link key={page.slug} to="/collections/$slug" params={{ slug: page.slug }} className="group"><img src={page.image} alt={page.imageAlt} width={1536} height={1024} loading="lazy" className="aspect-[4/3] w-full object-cover" /><h3 className="mt-4 text-2xl group-hover:text-primary">{getCollection(page.slug)?.name}</h3><p className="mt-2 text-sm text-muted-foreground">{page.subtitle}</p></Link>)}
           </div>
-          <p className="mt-6 text-xs text-muted-foreground">Illustrative images, AI-generated. Not documentary photographs.</p>
+          <p className="mt-6 text-xs text-muted-foreground">{t("common.aiImagesNote")}</p>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pb-10 pt-16">
-        <p className="eyebrow">Thirteen provinces</p>
+        <p className="eyebrow">{t("home.provincesEyebrow")}</p>
         <div className="mt-6 grid grid-cols-2 gap-px border border-border bg-border md:grid-cols-4">
           {provinces.map((p) => (
             <Link key={p.slug} to="/provinces/$slug" params={{ slug: p.slug }} className="bg-background p-5 hover:bg-card">

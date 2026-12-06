@@ -19,19 +19,19 @@ export function SiteHeader() {
   }, []);
 
   const links = [
-    { to: "/history", label: t("history") },
-    { to: "/map", label: t("map") },
-    { to: "/provinces", label: t("provinces") },
-    { to: "/collections", label: t("collections") },
-    { to: "/sources", label: t("sources") },
-    { to: "/about", label: t("about") },
+    { to: "/history", label: t("nav.history") },
+    { to: "/map", label: t("nav.map") },
+    { to: "/provinces", label: t("nav.provinces") },
+    { to: "/collections", label: t("nav.collections") },
+    { to: "/sources", label: t("nav.sources") },
+    { to: "/about", label: t("nav.about") },
   ] as const;
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center gap-6 px-5 py-3">
         <Link to="/" className="flex items-center gap-3">
-          <span className="font-display text-lg leading-none">{t("title")}</span>
+          <span className="font-display text-lg leading-none">{t("brand.title")}</span>
         </Link>
         <nav className="ms-auto hidden items-center gap-5 text-sm lg:flex">
           {links.map((l) => (
@@ -47,17 +47,17 @@ export function SiteHeader() {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder={t("searchPlaceholder")}
-            aria-label={t("search")}
+            placeholder={t("search.placeholder")}
+            aria-label={t("search.label")}
             className="w-56 border-b border-border bg-transparent py-1 text-sm outline-none placeholder:text-muted-foreground focus:border-primary"
           />
         </form>
         <button
           onClick={() => setLang(lang === "en" ? "ar" : "en")}
           className="border border-border px-2 py-1 text-xs hover:border-primary"
-          aria-label="Switch language"
+          aria-label={t("lang.switchAria")}
         >
-          {lang === "en" ? "العربية" : "English"}
+          {lang === "en" ? t("lang.toArabic") : t("lang.toEnglish")}
         </button>
         <button className="lg:hidden text-sm" onClick={() => setOpen(!open)} aria-label="Menu">☰</button>
       </div>
@@ -66,7 +66,7 @@ export function SiteHeader() {
           {links.map((l) => (
             <Link key={l.to} to={l.to} onClick={() => setOpen(false)}>{l.label}</Link>
           ))}
-          <Link to="/search" search={{ q: "" }} onClick={() => setOpen(false)}>{t("search")}</Link>
+          <Link to="/search" search={{ q: "" }} onClick={() => setOpen(false)}>{t("search.label")}</Link>
         </nav>
       )}
       <div className="h-px bg-primary origin-left transition-transform" style={{ transform: `scaleX(${progress})` }} />
