@@ -73,7 +73,7 @@ type Ctx = {
   /** Interface string for the active language. */
   t: (key: UIKey, vars?: Record<string, string | number>) => string;
   /** Content value for the active language. */
-  L: <T, A>(value: Loc<T, A> | T) => T | A;
+  L: <T, A = T>(value: Loc<T, A> | T) => T | A;
 };
 
 const LangCtx = createContext<Ctx>({
