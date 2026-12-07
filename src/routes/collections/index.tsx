@@ -42,7 +42,7 @@ export const Route = createFileRoute("/collections/")({
                 </figure>
               )}
               <p>{L(c.intro)}</p>
-              {page ? <Button asChild variant="link" className="mt-3 px-0"><Link to="/collections/$slug" params={{ slug: c.slug }}>{t("common.explore")} {L(c.name)}<ArrowRight /></Link></Button> : <p className="mt-3 text-sm text-muted-foreground">{t("collections.planned")} {c.planned.map((topic) => L(topic)).join(" · ")}</p>}
+              {page ? <Button asChild variant="link" className="mt-3 px-0"><Link to="/collections/$slug" params={{ slug: c.slug }}>{t("common.explore")} {String(L(c.name))}<ArrowRight /></Link></Button> : <p className="mt-3 text-sm text-muted-foreground">{t("collections.planned")} {c.planned.map((topic) => L(topic)).join(" · ")}</p>}
               <div className="mt-3 flex flex-wrap gap-4 text-sm">
                 {c.articles?.map((s) => <Link key={s} to="/articles/$slug" params={{ slug: s }} className="text-primary underline">{L(getArticle(s)?.title ?? "")}</Link>)}
               </div>

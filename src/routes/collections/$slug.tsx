@@ -79,14 +79,14 @@ function CollectionReadingPage() {
               <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{t("collection.references")} {getSources(section.sources).map((source, index) => <span key={source.id}>{index > 0 && " · "}<a href={source.url} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-primary">{L(source.title)}</a></span>)}</p>
             </section>)}
           </div>
-          {linkedArticles.length > 0 && <section className="mt-12 border-t border-border pt-8"><p className="eyebrow">{t("collection.exploreInDepth")}</p><div className="mt-5 grid gap-6 sm:grid-cols-2">{linkedArticles.map((article) => <Link key={article.slug} to="/articles/$slug" params={{ slug: article.slug }} className="group"><img src={article.image} alt={L(article.title)} width={1536} height={1024} loading="lazy" className="aspect-[16/10] w-full object-cover" /><h3 className="mt-3 text-2xl group-hover:text-primary">{L(article.title)} ↗</h3></Link>)}</div></section>}
+          {linkedArticles.length > 0 && <section className="mt-12 border-t border-border pt-8"><p className="eyebrow">{t("collection.exploreInDepth")}</p><div className="mt-5 grid gap-6 sm:grid-cols-2">{linkedArticles.map((article) => <Link key={article.slug} to="/articles/$slug" params={{ slug: article.slug }} className="group"><img src={article.image} alt={L(article.title)} width={1536} height={1024} loading="lazy" className="aspect-[16/10] w-full object-cover" /><h3 className="mt-3 text-2xl group-hover:text-primary">{String(L(article.title))} ↗</h3></Link>)}</div></section>}
           <div id="collection-sources" className="scroll-mt-24"><SourceList ids={collection.sources} /></div>
         </div>
       </div>
       <section className="border-y border-border bg-card">
         <div className="mx-auto max-w-7xl px-5 py-10"><p className="eyebrow">{t("collection.continue")}</p><div className="mt-5 flex flex-wrap gap-x-8 gap-y-4">{page.related.map((slug) => {
           const related = getCollection(slug);
-          return related ? <Button key={slug} asChild variant="link" className="h-auto whitespace-normal px-0 text-lg"><Link to="/collections/$slug" params={{ slug }}>{L(related.name)}<ArrowRight className="dir-arrow" /></Link></Button> : null;
+          return related ? <Button key={slug} asChild variant="link" className="h-auto whitespace-normal px-0 text-lg"><Link to="/collections/$slug" params={{ slug }}>{String(L(related.name))}<ArrowRight className="dir-arrow" /></Link></Button> : null;
         })}</div></div>
       </section>
     </article>
